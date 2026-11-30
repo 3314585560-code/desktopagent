@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.5",
+  "rubric": "课程本地可执行判据 v1；非官方认证",
+  "level": "L3",
+  "pillars": [
+    {
+      "id": "style",
+      "name": "样式与校验",
+      "score": 100,
+      "evidence": {
+        "syntax_lint": true,
+        "hook": true
+      }
+    },
+    {
+      "id": "build",
+      "name": "构建系统",
+      "score": 100,
+      "evidence": {
+        "build_entry": true,
+        "baseline": true
+      }
+    },
+    {
+      "id": "testing",
+      "name": "测试",
+      "score": 100,
+      "evidence": {
+        "tests": true,
+        "baseline": true
+      }
+    },
+    {
+      "id": "documentation",
+      "name": "文档",
+      "score": 100,
+      "evidence": {
+        "docs": true,
+        "task_discovery": true
+      }
+    },
+    {
+      "id": "environment",
+      "name": "开发环境",
+      "score": 100,
+      "evidence": {
+        "environment": true,
+        "baseline": true
+      }
+    },
+    {
+      "id": "observability",
+      "name": "可观测性",
+      "score": 100,
+      "evidence": {
+        "observability": true,
+        "tests": true
+      }
+    },
+    {
+      "id": "security",
+      "name": "安全",
+      "score": 100,
+      "evidence": {
+        "security": true,
+        "syntax_lint": true
+      }
+    },
+    {
+      "id": "task_discovery",
+      "name": "任务发现",
+      "score": 100,
+      "evidence": {
+        "task_discovery": true,
+        "docs": true
+      }
+    },
+    {
+      "id": "product",
+      "name": "产品与实验",
+      "score": 100,
+      "evidence": {
+        "product_experiments": true,
+        "tests": true
+      }
+    }
+  ],
+  "levels": [
+    {
+      "level": "L1",
+      "criteria": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ratio": 1.0,
+      "unlocked": true
+    },
+    {
+      "level": "L2",
+      "criteria": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ratio": 1.0,
+      "unlocked": true
+    },
+    {
+      "level": "L3",
+      "criteria": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "ratio": 1.0,
+      "unlocked": true
+    },
+    {
+      "level": "L4",
+      "criteria": [
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "ratio": 0.4,
+      "unlocked": false
+    },
+    {
+      "level": "L5",
+      "criteria": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "ratio": 0.0,
+      "unlocked": false
+    }
+  ],
+  "one_command_tests": true,
+  "test_command": "python -m app.check",
+  "top_three_improvements": [
+    "在托管仓库实际启用 CI 必需状态检查及合并保护",
+    "积累长任务稳定性、超时恢复与性能基线",
+    "补充团队历史 PR、人工漏报与误报反馈"
+  ],
+  "checks": {
+    "quick": {
+      "passed": true,
+      "files": 32,
+      "problems": []
+    },
+    "checks": {
+      "baseline": {
+        "stdout": "{\"tools\": [\"read\", \"write\", \"edit\", \"bash\"], \"mock_model\": true, \"tool_events\": true}\r\n",
+        "stderr": "",
+        "exit_code": 0,
+        "timed_out": false,
+        "passed": true
+      },
+      "regressions": {
+        "stdout": "",
+        "stderr": "test_aliases_do_not_hide_shell_risk (test_verification.ReviewTests.test_aliases_do_not_hide_shell_risk) ... ok\r\ntest_cancelled_review_stops (test_verification.ReviewTests.test_cancelled_review_stops) ... ok\r\ntest_duplicate_findings_are_merged (test_verification.ReviewTests.test_duplicate_findings_are_merged) ... ok\r\ntest_fixed_exam_contains_clean_controls (test_verification.ReviewTests.test_fixed_exam_contains_clean_controls) ... ok\r\ntest_multiple_hunks_line_numbers (test_verification.ReviewTests.test_multiple_hunks_line_numbers) ... ok\r\ntest_only_changed_lines (test_verification.ReviewTests.test_only_changed_lines) ... ok\r\ntest_patch_rejects_escaping_and_empty_binary (test_verification.ReviewTests.test_patch_rejects_escaping_and_empty_binary) ... ok\r\ntest_risk_uses_sensitive_paths (test_verification.ReviewTests.test_risk_uses_sensitive_paths) ... ok\r\ntest_safe_yaml_and_timeouts (test_verification.ReviewTests.test_safe_yaml_and_timeouts) ... ok\r\ntest_secrets_are_not_echoed (test_verification.ReviewTests.test_secrets_are_not_echoed) ... ok\r\ntest_security_not_disabled_for_one_line (test_verification.ReviewTests.test_security_not_disabled_for_one_line) ... ok\r\ntest_stable_cache_and_changed_content (test_verification.ReviewTests.test_stable_cache_and_changed_content) ... ok\r\ntest_unsupported_and_bad_syntax_do_not_pass (test_verification.ReviewTests.test_unsupported_and_bad_syntax_do_not_pass) ... ok\r\ntest_compile_failure_is_real_failure (test_verification.VerificationTests.test_compile_failure_is_real_failure) ... ok\r\ntest_report_cannot_escape_workspace (test_verification.VerificationTests.test_report_cannot_escape_workspace) ... ok\r\ntest_review_skill_is_discoverable (test_verification.VerificationTests.test_review_skill_is_discoverable) ... ok\r\ntest_scoped_agent_cannot_change_test_or_other_file (test_verification.VerificationTests.test_scoped_agent_cannot_change_test_or_other_file) ... ok\r\ntest_scoped_agent_rejects_arbitrary_shell (test_verification.VerificationTests.test_scoped_agent_rejects_arbitrary_shell) ... ok\r\ntest_snapshot_excludes_credentials_and_git (test_verification.VerificationTests.test_snapshot_excludes_credentials_and_git) ... ok\r\ntest_zero_tests_never_counts_as_pass (test_verification.VerificationTests.test_zero_tests_never_counts_as_pass) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 20 tests in 0.079s\r\n\r\nOK\r\n",
+        "exit_code": 0,
+        "timed_out": false,
+        "passed": true
+      }
+    },
+    "passed": true,
+    "elapsed_seconds": 1.239
+  },
+  "limitations": [
+    "CI 配置存在不代表远程分支保护已启用",
+    "构建入口检查不等同于本机已打包成功"
+  ],
+  "passed": true
+}
