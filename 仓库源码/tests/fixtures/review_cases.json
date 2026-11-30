@@ -1,0 +1,166 @@
+[
+  {
+    "id": "pr01_dynamic",
+    "patch": "diff --git a/pr01_dynamic.py b/pr01_dynamic.py\nnew file mode 100644\n--- /dev/null\n+++ b/pr01_dynamic.py\n@@ -0,0 +1,2 @@\n+def calculate(user):\n+    return eval(user)\n",
+    "expected": [
+      {
+        "id": "pr01_dynamic-dynamic-code",
+        "rule": "dynamic-code",
+        "file": "pr01_dynamic.py",
+        "line": 2
+      }
+    ]
+  },
+  {
+    "id": "pr02_shell",
+    "patch": "diff --git a/pr02_shell.py b/pr02_shell.py\nnew file mode 100644\n--- /dev/null\n+++ b/pr02_shell.py\n@@ -0,0 +1,3 @@\n+import subprocess\n+def launch(user):\n+    return subprocess.run(user, shell=True)\n",
+    "expected": [
+      {
+        "id": "pr02_shell-shell-true",
+        "rule": "shell-true",
+        "file": "pr02_shell.py",
+        "line": 3
+      }
+    ]
+  },
+  {
+    "id": "pr03_sql",
+    "patch": "diff --git a/pr03_sql.py b/pr03_sql.py\nnew file mode 100644\n--- /dev/null\n+++ b/pr03_sql.py\n@@ -0,0 +1,2 @@\n+def find(cursor, user):\n+    return cursor.execute(\"SELECT * FROM users WHERE name=\" + user)\n",
+    "expected": [
+      {
+        "id": "pr03_sql-sql-concat",
+        "rule": "sql-concat",
+        "file": "pr03_sql.py",
+        "line": 2
+      }
+    ]
+  },
+  {
+    "id": "pr04_defaults",
+    "patch": "diff --git a/pr04_defaults.py b/pr04_defaults.py\nnew file mode 100644\n--- /dev/null\n+++ b/pr04_defaults.py\n@@ -0,0 +1,3 @@\n+def collect(item, items=[]):\n+    items.append(item)\n+    return items\n",
+    "expected": [
+      {
+        "id": "pr04_defaults-mutable-default",
+        "rule": "mutable-default",
+        "file": "pr04_defaults.py",
+        "line": 1
+      }
+    ]
+  },
+  {
+    "id": "pr05_swallow",
+    "patch": "diff --git a/pr05_swallow.py b/pr05_swallow.py\nnew file mode 100644\n--- /dev/null\n+++ b/pr05_swallow.py\n@@ -0,0 +1,5 @@\n+def convert(value):\n+    try:\n+        return int(value)\n+    except Exception:\n+        pass\n",
+    "expected": [
+      {
+        "id": "pr05_swallow-swallowed-error",
+        "rule": "swallowed-error",
+        "file": "pr05_swallow.py",
+        "line": 4
+      }
+    ]
+  },
+  {
+    "id": "pr06_async",
+    "patch": "diff --git a/pr06_async.py b/pr06_async.py\nnew file mode 100644\n--- /dev/null\n+++ b/pr06_async.py\n@@ -0,0 +1,3 @@\n+import time\n+async def refresh():\n+    time.sleep(5)\n",
+    "expected": [
+      {
+        "id": "pr06_async-blocking-async",
+        "rule": "blocking-async",
+        "file": "pr06_async.py",
+        "line": 3
+      }
+    ]
+  },
+  {
+    "id": "pr07_tls",
+    "patch": "diff --git a/pr07_tls.py b/pr07_tls.py\nnew file mode 100644\n--- /dev/null\n+++ b/pr07_tls.py\n@@ -0,0 +1,3 @@\n+import requests\n+def fetch(url):\n+    return requests.get(url, timeout=5, verify=False)\n",
+    "expected": [
+      {
+        "id": "pr07_tls-tls-disabled",
+        "rule": "tls-disabled",
+        "file": "pr07_tls.py",
+        "line": 3
+      }
+    ]
+  },
+  {
+    "id": "pr08_yaml",
+    "patch": "diff --git a/pr08_yaml.py b/pr08_yaml.py\nnew file mode 100644\n--- /dev/null\n+++ b/pr08_yaml.py\n@@ -0,0 +1,3 @@\n+import yaml\n+def parse(data):\n+    return yaml.load(data)\n",
+    "expected": [
+      {
+        "id": "pr08_yaml-unsafe-deserialize",
+        "rule": "unsafe-deserialize",
+        "file": "pr08_yaml.py",
+        "line": 3
+      }
+    ]
+  },
+  {
+    "id": "pr09_timeout",
+    "patch": "diff --git a/pr09_timeout.py b/pr09_timeout.py\nnew file mode 100644\n--- /dev/null\n+++ b/pr09_timeout.py\n@@ -0,0 +1,3 @@\n+import requests\n+def fetch(url):\n+    return requests.get(url)\n",
+    "expected": [
+      {
+        "id": "pr09_timeout-network-timeout",
+        "rule": "network-timeout",
+        "file": "pr09_timeout.py",
+        "line": 3
+      }
+    ]
+  },
+  {
+    "id": "pr10_nplusone",
+    "patch": "diff --git a/pr10_nplusone.py b/pr10_nplusone.py\nnew file mode 100644\n--- /dev/null\n+++ b/pr10_nplusone.py\n@@ -0,0 +1,3 @@\n+def fetch(cursor, ids):\n+    for item in ids:\n+        cursor.execute(\"SELECT * FROM users WHERE id=?\", (item,))\n",
+    "expected": [
+      {
+        "id": "pr10_nplusone-query-in-loop",
+        "rule": "query-in-loop",
+        "file": "pr10_nplusone.py",
+        "line": 3
+      }
+    ]
+  },
+  {
+    "id": "pr11_duplicates",
+    "patch": "diff --git a/pr11_duplicates.py b/pr11_duplicates.py\nnew file mode 100644\n--- /dev/null\n+++ b/pr11_duplicates.py\n@@ -0,0 +1,1 @@\n+VALUES = {\"id\": 1, \"id\": 2}\n",
+    "expected": [
+      {
+        "id": "pr11_duplicates-duplicate-key",
+        "rule": "duplicate-key",
+        "file": "pr11_duplicates.py",
+        "line": 1
+      }
+    ]
+  },
+  {
+    "id": "pr12_semantic_miss",
+    "patch": "diff --git a/pr12_semantic_miss.py b/pr12_semantic_miss.py\nnew file mode 100644\n--- /dev/null\n+++ b/pr12_semantic_miss.py\n@@ -0,0 +1,3 @@\n+# Business requirement: people aged 18 or older are eligible.\n+def eligible(age):\n+    return age > 18\n",
+    "expected": [
+      {
+        "id": "pr12_semantic_miss-eligibility-boundary",
+        "rule": "eligibility-boundary",
+        "file": "pr12_semantic_miss.py",
+        "line": 3
+      }
+    ]
+  },
+  {
+    "id": "clean01_timeout",
+    "patch": "diff --git a/clean01_timeout.py b/clean01_timeout.py\nnew file mode 100644\n--- /dev/null\n+++ b/clean01_timeout.py\n@@ -0,0 +1,3 @@\n+import requests\n+def fetch(url):\n+    return requests.get(url, timeout=5)\n",
+    "expected": []
+  },
+  {
+    "id": "clean02_sql",
+    "patch": "diff --git a/clean02_sql.py b/clean02_sql.py\nnew file mode 100644\n--- /dev/null\n+++ b/clean02_sql.py\n@@ -0,0 +1,2 @@\n+def find(cursor, user):\n+    return cursor.execute(\"SELECT * FROM users WHERE name=?\", (user,))\n",
+    "expected": []
+  },
+  {
+    "id": "clean03_defaults",
+    "patch": "diff --git a/clean03_defaults.py b/clean03_defaults.py\nnew file mode 100644\n--- /dev/null\n+++ b/clean03_defaults.py\n@@ -0,0 +1,4 @@\n+def collect(item, items=None):\n+    items = [] if items is None else items\n+    items.append(item)\n+    return items\n",
+    "expected": []
+  },
+  {
+    "id": "clean04_async",
+    "patch": "diff --git a/clean04_async.py b/clean04_async.py\nnew file mode 100644\n--- /dev/null\n+++ b/clean04_async.py\n@@ -0,0 +1,3 @@\n+import asyncio\n+async def refresh():\n+    await asyncio.sleep(5)\n",
+    "expected": []
+  }
+]

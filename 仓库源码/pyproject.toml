@@ -1,0 +1,13 @@
+[project]
+name = "agent-desktop-course"
+version = "1.5.0"
+description = "Windows desktop programming agent with local verification workflows"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+build = ["pyinstaller==6.22.3"]
+inspect = ["tokenizers==0.23.3"]
+
+[tool.agent]
+test-command = "python -m app.check"
